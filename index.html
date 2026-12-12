@@ -7,34 +7,241 @@
     <link rel="icon" href="favicon.png" type="image/png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
-        :root { --bg-color: #f4f7f6; --container-bg: white; --text-color: #333; --subtitle-color: #666; --card-border: #eee; --card-hover-shadow: 0 5px 15px rgba(0,0,0,0.05); --header-color: #000; }
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: var(--bg-color); margin: 0; display: flex; flex-direction: column; align-items: center; min-height: 100vh; color: var(--text-color); transition: background 0.3s, color 0.3s; }
+        :root { 
+            --bg-color: #f4f7f6; 
+            --container-bg: white; 
+            --text-color: #333; 
+            --subtitle-color: #666; 
+            --card-border: #eee; 
+            --card-hover-shadow: 0 5px 15px rgba(0,0,0,0.05); 
+            --header-color: #000;
+            --accent-color: #007bff;
+            --badge-bg: rgba(0, 123, 255, 0.1);
+        }
         
-        .header-top { position: absolute; top: 20px; right: 20px; text-align: right; z-index: 100; display: flex; flex-direction: column; gap: 10px;}
-        .contact-btn { padding: 8px 15px; background-color: #007bff; color: white; border-radius: 20px; text-decoration: none; font-size: 0.9rem; font-weight: 500; }
-        .mode-toggle { background: none; border: 2px solid var(--text-color); color: var(--text-color); padding: 5px 10px; border-radius: 15px; cursor: pointer; font-size: 0.8rem; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: var(--bg-color); 
+            margin: 0; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            min-height: 100vh; 
+            color: var(--text-color); 
+            transition: background 0.3s, color 0.3s; 
+        }
+        
+        .header-top { 
+            position: absolute; 
+            top: 20px; 
+            right: 20px; 
+            text-align: right; 
+            z-index: 100; 
+            display: flex; 
+            flex-direction: column; 
+            gap: 10px;
+            align-items: flex-end;
+        }
 
-        .banner-container { width: 100%; height: 300px; background-image: url('Kapak_Fotoğrafı.jpg'); background-size: cover; background-position: center; background-repeat: no-repeat; }
+        .contact-btn { 
+            padding: 8px 15px; 
+            background-color: var(--accent-color); 
+            color: white; 
+            border-radius: 20px; 
+            text-decoration: none; 
+            font-size: 0.9rem; 
+            font-weight: 500;
+        }
 
-        .container { max-width: 1000px; width: 90%; background: var(--container-bg); margin-top: -50px; padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); text-align: center; position: relative; }
-        .profile-img { width: 180px; height: 180px; border-radius: 50%; object-fit: cover; border: 5px solid var(--container-bg); box-shadow: 0 5px 15px rgba(0,0,0,0.2); margin-bottom: 20px; }
+        .mode-toggle { 
+            background: rgba(255,255,255,0.85); 
+            border: 2px solid var(--text-color); 
+            color: var(--text-color); 
+            padding: 5px 10px; 
+            border-radius: 15px; 
+            cursor: pointer; 
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        body.dark-mode .mode-toggle {
+            background: rgba(30,30,30,0.85);
+        }
+
+        .banner-container { 
+            width: 100%; 
+            height: 300px; 
+            background-image: url('Kapak_Fotoğrafı.jpg'); 
+            background-size: cover; 
+            background-position: center; 
+            background-repeat: no-repeat; 
+        }
+
+        /* Ana Düzen: Sol CV + Sağ Portfolyo */
+        .page-layout {
+            width: 94%;
+            max-width: 1380px;
+            margin: -50px auto 0;
+            display: grid;
+            grid-template-columns: 360px minmax(0, 1fr);
+            gap: 28px;
+            align-items: start;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Sol Kenar CV Kutusu */
+        .cv-sidebar {
+            background: var(--container-bg);
+            border-radius: 20px;
+            padding: 28px 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: left;
+            position: sticky;
+            top: 24px;
+        }
+
+        .cv-header {
+            border-bottom: 1px solid var(--card-border);
+            padding-bottom: 14px;
+            margin-bottom: 18px;
+        }
+
+        .cv-header h2 {
+            margin: 0;
+            font-size: 1.35rem;
+            color: var(--header-color);
+        }
+
+        .cv-header span {
+            display: inline-block;
+            margin-top: 4px;
+            font-size: 0.82rem;
+            color: var(--accent-color);
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+
+        .cv-sidebar p {
+            font-size: 0.9rem;
+            line-height: 1.65;
+            margin: 0 0 14px;
+            color: var(--text-color);
+        }
+
+        .cv-highlights {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid var(--card-border);
+        }
+
+        .cv-badge {
+            background: var(--badge-bg);
+            color: var(--accent-color);
+            padding: 4px 10px;
+            border-radius: 14px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        /* Sağ Ana Portfolyo Kutusu */
+        .container { 
+            width: 100%;
+            box-sizing: border-box;
+            background: var(--container-bg); 
+            padding: 40px; 
+            border-radius: 20px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+            text-align: center; 
+            position: relative; 
+        }
+
+        .profile-img { 
+            width: 180px; 
+            height: 180px; 
+            border-radius: 50%; 
+            object-fit: cover; 
+            border: 5px solid var(--container-bg); 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2); 
+            margin-bottom: 20px; 
+        }
         
         h1 { font-size: 2.5rem; margin: 10px 0; color: var(--header-color); }
         .subtitle { font-size: 1.2rem; color: var(--subtitle-color); margin-bottom: 30px; }
 
         .social-container { display: flex; justify-content: center; align-items: stretch; margin: 40px 0; gap: 20px; flex-wrap: wrap; }
-        .social-card { flex: 1; min-width: 200px; padding: 25px; border: 1px solid var(--card-border); border-radius: 15px; transition: 0.3s; text-decoration: none; color: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .social-card { flex: 1; min-width: 180px; padding: 25px; border: 1px solid var(--card-border); border-radius: 15px; transition: 0.3s; text-decoration: none; color: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; }
         .social-card:hover { transform: translateY(-5px); box-shadow: var(--card-hover-shadow); background-color: rgba(0,0,0,0.02); }
         .social-card i { font-size: 3rem; margin-bottom: 15px; }
 
-        .project-card { display: inline-block; padding: 20px; border: 1px solid var(--card-border); border-radius: 15px; transition: 0.3s; text-decoration: none; color: inherit; margin-top: 20px; }
+        .projects-grid {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .project-card { 
+            width: 150px;
+            padding: 20px; 
+            border: 1px solid var(--card-border); 
+            border-radius: 15px; 
+            transition: 0.3s; 
+            text-decoration: none; 
+            color: inherit; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
         .project-card:hover { transform: translateY(-5px); box-shadow: var(--card-hover-shadow); }
-        .project-card img { width: 100px; height: 100px; border-radius: 10px; display: block; margin: 0 auto 10px; }
+        .project-card img { width: 90px; height: 90px; border-radius: 10px; display: block; margin: 0 auto 10px; object-fit: cover; }
+        .project-icon-box {
+            width: 90px;
+            height: 90px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #007bff, #00c6ff);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        .project-card p { margin: 5px 0 0; font-weight: 600; }
+        .project-tag { font-size: 0.75rem; color: var(--subtitle-color); margin-top: 4px; }
 
         .skills-section { margin-top: 40px; border-top: 1px solid var(--card-border); padding-top: 30px; }
-        footer { margin-top: auto; padding: 20px; font-size: 0.8rem; color: #999; }
+        footer { margin-top: auto; padding: 20px; font-size: 0.8rem; color: #999; text-align: center; }
 
-        body.dark-mode { --bg-color: #121212; --container-bg: #1e1e1e; --text-color: #e0e0e0; --subtitle-color: #aaa; --card-border: #333; --header-color: #fff; }
+        body.dark-mode { 
+            --bg-color: #121212; 
+            --container-bg: #1e1e1e; 
+            --text-color: #e0e0e0; 
+            --subtitle-color: #aaa; 
+            --card-border: #333; 
+            --header-color: #fff;
+            --badge-bg: rgba(0, 123, 255, 0.2);
+        }
+
+        @media (max-width: 1024px) {
+            .page-layout {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            .cv-sidebar {
+                position: static;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container { padding: 25px 20px; }
+            .cv-sidebar { padding: 22px 18px; }
+            h1 { font-size: 2rem; }
+        }
     </style>
 </head>
 <body>
@@ -46,26 +253,67 @@
 
     <div class="banner-container"></div>
 
-    <div class="container">
-        <img src="resimali.jpg" alt="Ali Kaya" class="profile-img">
-        <h1>Ali Kaya</h1>
-        <p class="subtitle">Yazılım Geliştirme Öğrencisi | Nişantaşı Üniversitesi | İstanbul, TR</p>
+    <div class="page-layout">
+        <aside class="cv-sidebar">
+            <div class="cv-header">
+                <h2>Ali KAYA</h2>
+                <span>AI HUB Asistan | Özgeçmiş</span>
+            </div>
 
-        <div class="social-container">
-            <a href="https://www.instagram.com/aligorithm.py/?hl=tr" target="_blank" class="social-card"><i class="fab fa-instagram" style="color:#E1306C"></i><h3>Instagram</h3></a>
-            <a href="https://www.linkedin.com/in/ali-kaya-754a39393/" target="_blank" class="social-card"><i class="fab fa-linkedin" style="color:#0077b5"></i><h3>LinkedIn</h3></a>
-            <a href="https://github.com/aligorithm-py" target="_blank" class="social-card"><i class="fab fa-github"></i><h3>GitHub</h3></a>
-        </div>
+            <p>
+                Ben Ali Kaya. İstanbul Nişantaşı Üniversitesi Yazılım Geliştirme Bölümü ikinci sınıf öğrencisiyim. Şair Abay Konanbay Anadolu Lisesi’nden mezun oldum. Yapay zekâ, mobil uygulama geliştirme, büyük dil modeli tabanlı mimariler, görüntü analizi, çevre teknolojileri ve girişimcilik başlıca çalışma ve ilgi alanlarım arasında yer alıyor. Flutter, Dart, Python ve C# başta olmak üzere çeşitli teknolojilerle yapay zekâ ve veri entegrasyonu, harita ve bulut servisleri (Mapbox, TomTom API, Supabase) ile oyun geliştirme üzerine çalışmalar yürütüyorum.
+            </p>
 
-        <div class="skills-section">
-            <h2>Yetenekler</h2>
-            <p>Python, Flutter, API Geliştirme, Veri Yapıları</p>
-            <h2 style="margin-top:40px;">Projelerim</h2>
-            <a href="https://play.google.com/store/apps/details?id=com.aligorithm.ecoroute&hl=tr" target="_blank" class="project-card">
-                <img src="navix_icon.jpeg" alt="NaviX">
-                <p>NaviX</p>
-            </a>
-        </div>
+            <p>
+                TÜBİTAK 2209-A araştırma projesi kapsamında yürütücü olarak proje yazımı, literatür taraması ve başvuru süreçlerini üstlendiğim; yemek fotoğraflarından kalori ve makro analizi yapan yapay zekâ destekli fitness ve beslenme asistanı uygulamasını geliştirdim. Bunun yanında İstanbul odaklı akıllı navigasyon ve park rehberi uygulaması olan <strong>NaviX</strong>, mobil uygulama projem <strong>Zirv</strong> ve baraj doluluk oranlarını ile su kirliliğini uydu ve meteoroloji verileriyle analiz eden çevre teknolojisi uygulaması <strong>Hydro-AI</strong> projelerini hayata geçirdim. Google Play Developer ve Apple Developer programları kapsamında mağaza süreçlerini tamamlayarak aktif mobil ürünler yayınladım ve Sorumlu Yapay Zekâya Giriş (Introduction to Responsible AI) sertifikasını aldım.
+            </p>
+
+            <p>
+                Üniversite hayatımda İstanbul Nişantaşı Üniversitesi Yazılım ve Yapay Zeka Kulübü’nün Kurucu Başkanı olarak topluluk yönetimi ve teknoloji odaklı projelere liderlik ediyorum. Ayrıca teknik yetkinliklerim doğrultusunda Trendyol, Hepsiburada ve N11 pazaryeri entegrasyonları ile e-fatura otomasyonları gibi e-ticaret sistemleri üzerine çözümler ürettim. Gelecekte yapay zekâ tabanlı ölçeklenebilir yazılım ürünleri geliştirerek gerçek dünya problemlerine çözümler üretmeyi, ulusal teknoloji yarışmalarında çevre ve erişilebilirlik odaklı projelerle yer almayı ve lisans eğitimimin ardından bilgisayar bilimleri veya yazılım mühendisliği alanında uluslararası yüksek lisans çalışmaları yürütmeyi hedefliyorum.
+            </p>
+
+            <div class="cv-highlights">
+                <span class="cv-badge">Flutter & Dart</span>
+                <span class="cv-badge">Python & C#</span>
+                <span class="cv-badge">LLM & Görüntü Analizi</span>
+                <span class="cv-badge">Supabase</span>
+                <span class="cv-badge">Mapbox & TomTom API</span>
+                <span class="cv-badge">TÜBİTAK 2209-A</span>
+                <span class="cv-badge">Zirv</span>
+            </div>
+        </aside>
+
+        <main class="container">
+            <img src="resimali.jpg" alt="Ali Kaya" class="profile-img">
+            <h1>Ali Kaya</h1>
+            <p class="subtitle">Yazılım Geliştirme Öğrencisi | Nişantaşı Üniversitesi | İstanbul, TR</p>
+
+            <div class="social-container">
+                <a href="https://www.instagram.com/aligorithm.py/?hl=tr" target="_blank" class="social-card"><i class="fab fa-instagram" style="color:#E1306C"></i><h3>Instagram</h3></a>
+                <a href="https://www.linkedin.com/in/ali-kaya-754a39393/" target="_blank" class="social-card"><i class="fab fa-linkedin" style="color:#0077b5"></i><h3>LinkedIn</h3></a>
+                <a href="https://github.com/aligorithm-py" target="_blank" class="social-card"><i class="fab fa-github"></i><h3>GitHub</h3></a>
+            </div>
+
+            <div class="skills-section">
+                <h2>Yetenekler</h2>
+                <p>Python, Flutter, API Geliştirme, Veri Yapıları</p>
+                
+                <h2 style="margin-top:40px;">Projelerim</h2>
+                <div class="projects-grid">
+                    <a href="https://play.google.com/store/apps/details?id=com.aligorithm.ecoroute&hl=tr" target="_blank" class="project-card">
+                        <img src="navix_icon.jpeg" alt="NaviX">
+                        <p>NaviX</p>
+                    </a>
+                    <div class="project-card">
+                        <div class="project-icon-box">
+                            <i class="fas fa-mountain"></i>
+                        </div>
+                        <p>Zirv</p>
+                        <span class="project-tag">Mobil Uygulama</span>
+                    </div>
+                </div>
+            </div>
+        </main>
     </div>
 
     <footer>
